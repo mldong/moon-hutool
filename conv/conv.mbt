@@ -366,8 +366,8 @@ fn big_strict(t : String) -> BigInt? {
       None
     } else {
       let digits = String::from_array(cs[k:n])
-      // 上面的循环已经保证"全是数字"，core 的 from_string 不会拿到坏输入
-      let v = @bigint.BigInt::from_string(digits)
+      // 上面的循环已经保证"全是数字"，core 的 parse_bigint 不会拿到坏输入
+      let v = @string.parse_bigint(digits) catch { _ => abort("bad") }
       Some(if neg { v.neg() } else { v })
     }
   }
@@ -670,8 +670,7 @@ fn trunc_to_int(d : Double) -> Int32? {
     None
   } else {
     let t = d.trunc()
-    if t > Double::from_int(@int.MAX_VALUE) ||
-      t < Double::from_int(@int.MIN_VALUE) {
+    if t > @int.MAX_VALUE.to_double() || t < @int.MIN_VALUE.to_double() {
       None
     } else {
       Some(t.to_int())

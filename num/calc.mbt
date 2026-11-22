@@ -425,7 +425,9 @@ fn calc_parse(orig : String, tok : String) -> Dec raise NumError {
     t += 1
   }
   let scale = frac - exp
-  let mut m = @bigint.BigInt::from_string(String::from_array(digits))
+  let mut m = @string.parse_bigint(String::from_array(digits)) catch {
+    _ => abort("num: validated digits")
+  }
   let mut s = scale
   if s < 0 {
     m = m.mul(big10(0 - s))

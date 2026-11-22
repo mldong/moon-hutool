@@ -195,46 +195,31 @@ test "isqrt 是 floor(sqrt(n))，负被开方数报错" {
 test "lcm 只在 BigInt 域（结果可超 Int）" {
   // 全串比对：BigInt 的读数用十进制串钉死，避免任何一次 `.to_int()` 静默回绕（spec §0.1）
   assert_eq(
-    @num.lcm(@bigint.BigInt::from_string("0"), @bigint.BigInt::from_string("0")).to_string(),
+    @num.lcm(@string.parse_bigint("0"), @string.parse_bigint("0")).to_string(),
     "0",
   )
   assert_eq(
-    @num.lcm(@bigint.BigInt::from_string("0"), @bigint.BigInt::from_string("7")).to_string(),
+    @num.lcm(@string.parse_bigint("0"), @string.parse_bigint("7")).to_string(),
     "0",
   )
   assert_eq(
-    @num.lcm(
-      @bigint.BigInt::from_string("12"),
-      @bigint.BigInt::from_string("18"),
-    ).to_string(),
+    @num.lcm(@string.parse_bigint("12"), @string.parse_bigint("18")).to_string(),
     "36",
   )
   assert_eq(
-    @num.lcm(
-      @bigint.BigInt::from_string("-4"),
-      @bigint.BigInt::from_string("6"),
-    ).to_string(),
+    @num.lcm(@string.parse_bigint("-4"), @string.parse_bigint("6")).to_string(),
     "12",
   )
   assert_eq(
-    @num.lcm(
-      @bigint.BigInt::from_string("-4"),
-      @bigint.BigInt::from_string("-6"),
-    ).to_string(),
+    @num.lcm(@string.parse_bigint("-4"), @string.parse_bigint("-6")).to_string(),
     "12",
   )
   assert_eq(
-    @num.lcm(
-      @bigint.BigInt::from_string("2147483647"),
-      @bigint.BigInt::from_string("3"),
-    ).to_string(),
+    @num.lcm(@string.parse_bigint("2147483647"), @string.parse_bigint("3")).to_string(),
     "6442450941",
   )
   assert_eq(
-    @num.lcm(
-      @bigint.BigInt::from_string("103903"),
-      @bigint.BigInt::from_string("132949"),
-    ).to_string(),
+    @num.lcm(@string.parse_bigint("103903"), @string.parse_bigint("132949")).to_string(),
     "13813799947",
   )
   assert_eq(

@@ -633,7 +633,7 @@ test "ini 解析：反斜杠与码位不参与语法（与 java.util.Properties 
   assert_eq(flat_str(gm_bom_line), "a=1") // i.bom_line.flat|a=1
   assert_eq(esc(@ini.ini_store(gm_bom_line)), "[]\\na = 1\\n") // i.bom_line.store|[]\na = 1\n
 
-  let gm_u2028_in_value = @ini.ini_parse("a=x y\n")
+  let gm_u2028_in_value = @ini.ini_parse("a=x\u{2028}y\n")
   assert_eq(dmp(gm_u2028_in_value), "?a=x\\u2028y") // i.u2028_in_value.dmp|?a=x\u2028y
   assert_eq(@ini.grouped_map_size(gm_u2028_in_value), 1) // i.u2028_in_value.size|1
   assert_eq(esc_all(@ini.grouped_map_groups(gm_u2028_in_value)), [""]) // i.u2028_in_value.groups|
