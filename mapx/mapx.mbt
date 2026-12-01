@@ -466,7 +466,7 @@ pub fn[R : Hash + Eq, C : Hash + Eq, V] Table::put(
   let old = row_map.get(column)
   if old is None {
     // 只有新格才追加列索引：覆盖已有格什么都不挪（行序、列序、size 都不动）
-    self.cols.get_or_init(column, () => Set([])).add(row)
+    self.cols.get_or_init(column, () => Set([])).insert(row)
   }
   row_map.set(column, value)
   old

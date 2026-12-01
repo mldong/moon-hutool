@@ -548,8 +548,8 @@ fn hmac_of(hash : (Bytes) -> Bytes, key : Bytes, data : Bytes) -> Bytes {
     inner.write_byte((b ^ 0x36).reinterpret_as_int().to_byte())
     outer.write_byte((b ^ 0x5c).reinterpret_as_int().to_byte())
   }
-  inner.write_bytes(data)
-  outer.write_bytes(hash(inner.to_bytes()))
+  inner.write_bytesview(data)
+  outer.write_bytesview(hash(inner.to_bytes()))
   hash(outer.to_bytes())
 }
 

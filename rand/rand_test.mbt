@@ -40,7 +40,7 @@ fn seeded() -> @random.Rand {
 fn outside(table : String, s : String) -> Int32 {
   let set : Set[String] = Set([])
   for ch in table.to_array() {
-    set.add(ch.to_string())
+    set.insert(ch.to_string())
   }
   let mut n = 0
   for ch in s.to_array() {

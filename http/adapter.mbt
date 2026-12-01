@@ -84,7 +84,7 @@ fn reject_duplicate(
     let reason = "重复同名头在官方 async/http 底座上不可携带（合并会改签名/元数据语义，端口拒绝静默丢）："
     raise TransportError::InvalidRequest(reason + name)
   }
-  let _ = seen.add_and_check(key)
+  let _ = seen.insert_and_check(key)
 }
 
 ///|
